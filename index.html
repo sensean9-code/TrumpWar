@@ -602,17 +602,21 @@
   /* === 폭탄 보유 표시 HUD === */
   .bomb-hud {
     position: absolute;
-    top: 60px;
+    top: 130px;
     left: 1rem;
     z-index: 60;
     display: flex;
     gap: 6px;
     align-items: center;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.7);
     padding: 6px 10px;
     border-radius: 6px;
     border: 1px solid rgba(255, 60, 60, 0.4);
     backdrop-filter: blur(4px);
+  }
+  /* 모바일에서는 폭탄 HUD 숨기고, 폭탄 버튼만 사용 */
+  @media (max-width: 600px) {
+    .bomb-hud { display: none !important; }
   }
   .bomb-hud-icon {
     width: 24px;
@@ -646,43 +650,45 @@
   /* === 폭탄 버튼 (모바일) === */
   .bomb-btn {
     position: absolute;
-    bottom: 90px;
-    right: 1rem;
-    width: 70px;
-    height: 70px;
+    bottom: 110px;
+    right: 16px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 60, 60, 0.3), rgba(60, 0, 0, 0.7));
+    background: radial-gradient(circle, rgba(255, 60, 60, 0.4), rgba(60, 0, 0, 0.85));
     border: 3px solid #ff3d3d;
     color: #ff3d3d;
     font-family: 'Bungee', sans-serif;
-    font-size: 2rem;
+    font-size: 2.4rem;
     cursor: pointer;
-    z-index: 50;
-    box-shadow: 0 0 20px rgba(255, 60, 60, 0.5), inset 0 0 15px rgba(255, 60, 60, 0.3);
+    z-index: 60;
+    box-shadow: 0 0 25px rgba(255, 60, 60, 0.7), inset 0 0 15px rgba(255, 60, 60, 0.4), 0 4px 12px rgba(0, 0, 0, 0.6);
     text-shadow: 0 0 8px #ff3d3d;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: center;
     transition: transform 0.1s ease;
     -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .bomb-btn:active {
-    transform: scale(0.92);
+    transform: scale(0.88);
   }
   .bomb-btn.empty {
-    opacity: 0.35;
-    border-color: rgba(255, 60, 60, 0.4);
-    box-shadow: none;
+    opacity: 0.55;
+    border-color: rgba(255, 60, 60, 0.55);
+    box-shadow: 0 0 12px rgba(255, 60, 60, 0.3), inset 0 0 10px rgba(255, 60, 60, 0.2);
   }
   .bomb-btn-count {
     position: absolute;
-    top: -4px;
-    right: -4px;
+    top: -6px;
+    right: -6px;
     background: #ff3d3d;
     color: #fff;
-    font-size: 0.85rem;
-    width: 22px;
-    height: 22px;
+    font-size: 0.95rem;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -691,6 +697,17 @@
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
     text-shadow: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  }
+  /* 모바일 화면에서 폭탄 버튼 더 크게 */
+  @media (max-width: 600px) {
+    .bomb-btn {
+      width: 84px;
+      height: 84px;
+      bottom: 100px;
+      right: 14px;
+      font-size: 2.6rem;
+    }
   }
 
   /* === 트럼프 구출 엔딩 시퀀스 === */
@@ -1287,7 +1304,38 @@
     max-width: 480px;
     padding: 1.5rem;
     width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
   }
+  /* 빠른 안내 (시작 모달용 - 간결) */
+  .quick-howto {
+    margin: 1rem 0;
+    padding: 0.8rem;
+    background: rgba(0, 240, 255, 0.06);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: 10px;
+  }
+  .howto-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem 0.4rem;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+    text-align: left;
+  }
+  .howto-item:last-child { border-bottom: none; }
+  .howto-icon {
+    font-size: 1.6rem;
+    width: 36px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .howto-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+  .howto-text b { color: var(--neon-cyan); }
   .modal-title {
     font-family: 'Bungee', sans-serif;
     font-size: clamp(2rem, 8vw, 3.5rem);
@@ -4398,11 +4446,11 @@
     <div class="name" id="weapon-display">PISTOL</div>
   </div>
 
-  <button id="sound-toggle" style="position:absolute; top:4rem; left:1rem; z-index:50;
+  <button id="sound-toggle" style="position:absolute; top:4rem; right:1rem; z-index:55;
     background:rgba(20,26,46,0.85); border:1px solid rgba(0,240,255,0.3);
-    color:var(--neon-cyan); font-family:'JetBrains Mono',monospace; font-size:0.7rem;
-    padding:0.4rem 0.6rem; cursor:pointer; border-radius:4px; letter-spacing:0.1em;">
-    🔊 SOUND
+    color:var(--neon-cyan); font-family:'JetBrains Mono',monospace; font-size:0.65rem;
+    padding:0.35rem 0.55rem; cursor:pointer; border-radius:4px; letter-spacing:0.05em;">
+    🔊
   </button>
 
   <!-- 폭탄 보유 HUD -->
@@ -4423,9 +4471,9 @@
   <div class="debuff-hud" id="debuff-hud" style="display:none;"></div>
 
   <!-- 폭탄 사용 버튼 (모바일) -->
-  <button class="bomb-btn empty" id="bomb-btn" onclick="useBomb()">
+  <button class="bomb-btn empty" id="bomb-btn" onclick="useBomb()" style="display:none;">
     💣
-    <span class="bomb-btn-count" id="bomb-btn-count">0</span>
+    <span class="bomb-btn-count" id="bomb-btn-count" style="display:none;">0</span>
   </button>
 
   <div class="boss-health-bar" id="boss-bar">
@@ -4442,27 +4490,55 @@
   <div class="modal" id="start-modal">
     <div class="modal-content">
       <div class="modal-title">🇺🇸 OPERATION FREEDOM 🇺🇸</div>
-      <div class="modal-subtitle">— Elon Musk's Mission to Save Trump —</div>
-      <div class="how-to">
-        <p style="background:linear-gradient(90deg,rgba(0,60,160,0.3),rgba(170,16,16,0.3),rgba(255,255,255,0.2));padding:0.6rem;border-radius:6px;border:1px solid #ffd60a;">
-          📖 <strong>STORY</strong>: 적의 비밀 터널에 트럼프 대통령이 묶여있다! 일론 머스크가 부대를 이끌고 100 wave의 적을 뚫고 트럼프를 구출하라!
-        </p>
-        <p>🎯 <strong>이동</strong>: 화면을 <b>좌우로 드래그</b>하거나 <b>탭</b>해서 머스크 부대를 이동.</p>
-        <p>👥 <strong>게이트</strong>: <span class="good">+</span>는 부대원 증가, <span class="bad">-</span>는 감소. <b>쏘면 숫자가 변합니다!</b></p>
-        <p>🔫 <strong>무기 픽업</strong>: <span style="color:var(--neon-cyan)">파란 +</span>는 업그레이드, <span style="color:var(--neon-purple)">퍼플 −</span>는 다운그레이드.</p>
-        <p>💀 <strong>위험</strong>: 적이 라인을 넘으면 머스크 부대원 사망!</p>
-        <p>👹 <strong>보스</strong>: 매 5 wave마다 등장. 화면 위에서 미사일 부채꼴 발사!</p>
-        <p>💣 <strong>폭탄</strong>: <strong>E키 또는 💣 버튼</strong>으로 사용. 적 미사일 + 데미지! 최대 3개.</p>
-        <p>⚡ <strong>파워업</strong>: 30초 동안 데미지 ×2! 부대원이 노란 빛으로 발광.</p>
-        <p>🎁 <strong>랜덤 박스</strong>: 위험한 도박! 13가지 효과 중 무작위 - 좋을 수도 나쁠 수도.</p>
-        <p>⚠️ <strong>장애물</strong>: 콘/드럼통/지뢰/철조망 등 11종, 닿으면 즉사.</p>
-        <p>🏆 <strong>WAVE 100 클리어</strong>: 머스크가 테슬라로 트럼프 구출! 🚗💨</p>
+      <div class="modal-subtitle">— Save Trump with Elon Musk —</div>
+
+      <!-- 빠른 안내 (모바일 친화적) -->
+      <div class="quick-howto">
+        <div class="howto-item">
+          <span class="howto-icon">👆</span>
+          <span class="howto-text"><b>드래그/탭</b>으로 이동</span>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">💣</span>
+          <span class="howto-text"><b>폭탄 버튼</b>으로 위기 탈출</span>
+        </div>
+        <div class="howto-item">
+          <span class="howto-icon">🏆</span>
+          <span class="howto-text"><b>100 Wave</b> 클리어로 트럼프 구출!</span>
+        </div>
       </div>
+
       <div id="top-scores-preview" class="top-scores-preview"></div>
-      <br>
-      <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
-        <button class="modal-btn" onclick="startGame()">시작</button>
+
+      <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+        <button class="modal-btn" onclick="startGame()">▶ 시작</button>
         <button class="modal-btn" onclick="showLeaderboard()" style="border-color:var(--neon-yellow); color:var(--neon-yellow);">🏆 랭킹</button>
+        <button class="modal-btn" onclick="showHowTo()" style="border-color:var(--neon-pink); color:var(--neon-pink);">❓ 도움말</button>
+      </div>
+
+      <div style="margin-top:1.2rem; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--dim); letter-spacing:0.15em; opacity:0.7;">
+        ⚙ DEVELOPED BY <span style="color:var(--neon-cyan); text-shadow:0 0 6px var(--neon-cyan);">JH</span> &amp; <span style="color:var(--neon-yellow); text-shadow:0 0 6px var(--neon-yellow);">GW</span> ⚙
+      </div>
+    </div>
+  </div>
+
+  <!-- 도움말 모달 (필요할 때만) -->
+  <div class="modal hidden" id="howto-modal">
+    <div class="modal-content">
+      <div class="modal-title" style="font-size:1.4rem;">게임 방법</div>
+      <div class="how-to" style="text-align:left;">
+        <p>🎯 <strong>이동</strong>: 좌우 드래그/탭</p>
+        <p>👥 <strong>게이트</strong> <span class="good">+</span>/<span class="bad">-</span>: 부대원 증감</p>
+        <p>🔫 <strong>무기 픽업</strong>: 파랑+ 업그레이드, 퍼플- 다운그레이드</p>
+        <p>👹 <strong>보스</strong>: 5 wave마다 등장</p>
+        <p>💣 <strong>폭탄</strong>: 화면 우하단 💣 버튼 (모바일) 또는 E키. 적 미사일 제거 + 광역 데미지!</p>
+        <p>⚡ <strong>파워업</strong>: 데미지 ×2 (30초)</p>
+        <p>🎁 <strong>랜덤 박스</strong>: 도박! 좋거나 나쁘거나</p>
+        <p>⚠️ <strong>장애물</strong>: 닿으면 즉사</p>
+        <p>🏆 <strong>WAVE 100</strong> 클리어 시 엔딩!</p>
+      </div>
+      <div style="display:flex; justify-content:center; margin-top:1rem;">
+        <button class="modal-btn" onclick="hideHowTo()">닫기</button>
       </div>
     </div>
   </div>
@@ -5551,8 +5627,12 @@ function showRandomBanner(text, isBuff) {
 
 // 폭탄 사용 - 화면의 모든 적 미사일 제거 + 적에 대미지
 function useBomb() {
-  if (state.bombs <= 0) return;
   if (!state.running) return;
+  if (state.bombs <= 0) {
+    // 폭탄 없을 때 안내 메시지 표시
+    floatText(state.centerX, getPlayerY() - 60, 'NO BOMBS', 'red');
+    return;
+  }
   state.bombs--;
   updateBombHUD();
   SOUNDS.bossDeath && SOUNDS.bossDeath();
@@ -5614,12 +5694,18 @@ function updateBombHUD() {
   const hud = document.getElementById('bomb-hud');
   const btn = document.getElementById('bomb-btn');
   const count = document.getElementById('bomb-btn-count');
+  // 폭탄 버튼은 게임 중 항상 보여줌 (모바일 사용자가 알 수 있도록)
+  if (state.running) {
+    btn.style.display = 'flex';
+  }
   if (state.bombs > 0) {
     hud.style.display = 'flex';
     btn.classList.remove('empty');
+    count.style.display = 'flex';
   } else {
     hud.style.display = 'none';
     btn.classList.add('empty');
+    count.style.display = 'none'; // 0이면 카운트 숨김
   }
   count.textContent = state.bombs;
   for (let i = 1; i <= 3; i++) {
@@ -6801,6 +6887,11 @@ function handleWaveTransition() {
 function victory() {
   if (!state.running) return;
   state.running = false;
+  // 폭탄 버튼/HUD 숨김
+  document.getElementById('bomb-btn').style.display = 'none';
+  document.getElementById('bomb-hud').style.display = 'none';
+  document.getElementById('powerup-hud').style.display = 'none';
+  document.getElementById('debuff-hud').style.display = 'none';
   // 트럼프 구출 엔딩 시퀀스 먼저 재생 후 모달
   playEndingSequence(() => {
     document.getElementById('end-title').textContent = '🇺🇸 TRUMP RESCUED! 🇺🇸';
@@ -7281,6 +7372,11 @@ function gameOver() {
   if (!state.running) return;
   state.running = false;
   SOUNDS.gameOver();
+  // 폭탄 버튼/HUD 숨김
+  document.getElementById('bomb-btn').style.display = 'none';
+  document.getElementById('bomb-hud').style.display = 'none';
+  document.getElementById('powerup-hud').style.display = 'none';
+  document.getElementById('debuff-hud').style.display = 'none';
   document.getElementById('end-title').textContent = 'GAME OVER';
   document.getElementById('end-title').className = 'modal-title gameover';
   document.getElementById('end-subtitle').textContent = '— All Units Lost —';
@@ -7434,6 +7530,13 @@ function hideLeaderboard() {
   document.getElementById('leaderboard-modal').classList.add('hidden');
 }
 
+function showHowTo() {
+  document.getElementById('howto-modal').classList.remove('hidden');
+}
+function hideHowTo() {
+  document.getElementById('howto-modal').classList.add('hidden');
+}
+
 function clearLeaderboard() {
   if (!confirm('정말 모든 랭킹 기록을 삭제하시겠습니까?')) return;
   saveLeaderboard([]);
@@ -7460,7 +7563,7 @@ document.getElementById('player-name-input').addEventListener('keydown', (e) => 
 // 사운드 토글
 document.getElementById('sound-toggle').addEventListener('click', () => {
   audioEnabled = !audioEnabled;
-  document.getElementById('sound-toggle').innerHTML = audioEnabled ? '🔊 SOUND' : '🔇 MUTED';
+  document.getElementById('sound-toggle').innerHTML = audioEnabled ? '🔊' : '🔇';
 });
 </script>
 </body>
